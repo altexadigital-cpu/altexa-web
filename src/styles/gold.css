@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #c9a96e;
+  --gold-soft: rgba(201, 169, 110, 0.35);
+  --ivory: #efe8da;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-family: 'Manrope', Inter, 'Segoe UI', Arial, sans-serif;
+  background: #0d0c0a;
+}
+
+body { background: #0d0c0a; }
+
+/* Titulares en serif editorial */
+.hero h1,
+.section-heading h2,
+.contact-copy h2,
+.plans-heading h2,
+.service-card h3,
+.process-step h3,
+.plan-card h3,
+.plan-price strong,
+.faq h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.hero h1 {
+  font-size: clamp(56px, 7vw, 104px);
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  color: var(--ivory);
+}
+
+.section-heading h2,
+.contact-copy h2,
+.plans-heading h2 {
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+}
+
+.text-gradient {
+  font-style: italic;
+  background: none;
+  -webkit-text-fill-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Acentos dorados */
+.eyebrow { color: var(--gold); letter-spacing: 0.26em; }
+.eyebrow-dot,
+.contact-channel__icon::after {
+  background: var(--gold);
+  box-shadow: 0 0 14px rgba(201, 169, 110, 0.6);
+}
+.service-card__number,
+.process-step__number,
+.service-visual__index,
+.hero-art__floating-index { color: var(--gold); font-family: var(--serif); font-style: italic; }
+.hero__note-line { background: var(--gold); }
+.hero__note,
+.hero__tagline { color: rgba(239, 232, 218, 0.72); }
+
+.button { letter-spacing: 0.06em; border-radius: 0; }
+.button--light { background: var(--ivory); color: #0d0c0a; animation: none; box-shadow: none; }
+.button--light:hover { background: var(--gold); color: #0d0c0a; box-shadow: 0 0 30px rgba(201, 169, 110, 0.25); }
+.button--outline { border-color: rgba(239, 232, 218, 0.3); }
+.button--outline:hover { border-color: var(--gold); color: var(--gold); }
+
+.service-card,
+.plan-card,
+.process-step { transition: border-color 0.4s ease, transform 0.4s ease; }
+.service-card:hover,
+.plan-card:hover { border-color: var(--gold-soft); }
+.plan-card--featured { border-color: var(--gold); box-shadow: 0 0 60px rgba(201, 169, 110, 0.12); }
+.plan-card__flag { color: #0d0c0a; background: var(--gold); }
+.plan-price { color: var(--gold); }
+.site-header { border-bottom-color: rgba(239, 232, 218, 0.12); }
+.brand-mark { color: var(--gold); }
+.main-nav a:hover { color: var(--gold); }
+.main-nav .nav-cta { border-color: var(--gold-soft); }
+.main-nav .nav-cta:hover { background: var(--gold); color: #0d0c0a; }
+.hero-art__backlight { background: radial-gradient(50% 50% at 50% 50%, rgba(201, 169, 110, 0.16), transparent 70%); }
+.hero-art__frame { border-color: rgba(201, 169, 110, 0.28); }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline-color: var(--gold); }
+::selection { background: var(--gold); color: #0d0c0a; }

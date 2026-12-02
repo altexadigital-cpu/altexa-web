@@ -1,0 +1,92 @@
+/* Mejoras de ALTEXA: legibilidad, contacto, preguntas frecuentes, botón de WhatsApp e intro */
+
+/* Las letras con cola ya no se cortan en el título de la portada */
+.hero h1 > span { padding-bottom: 0.16em; margin-bottom: -0.16em; }
+
+/* Legibilidad: ningún texto que se deba leer baja de 11 px */
+.wordmark__descriptor { font-size: 10px; }
+.hero__note, .hero__scroll, .signal-strip__item span, .service-card__number, .project-meta, .price-note, .footer-top,
+.process-aside, .plan-card__top, .contact-location, .contact-form__heading, .footer-bottom, .process-step__number { font-size: 11px; }
+.eyebrow, .service-tags li, .services-cta > div > span, .project-count, .project-label, .plan-price span, .mission-card > span, .contact-channel small { font-size: 11.5px; }
+.contact-channel b { font-size: 13px; }
+.project-disclaimer, .plans-disclaimer, .form-status, .contact-form__note, .footer-main > p { font-size: 12.5px; line-height: 1.7; }
+
+/* Contacto: canales con enlace real */
+a.contact-channel { text-decoration: none; transition: border-color 180ms ease, background 180ms ease, transform 180ms ease; }
+a.contact-channel:hover { border-color: rgba(255, 255, 255, 0.45); background: rgba(255, 255, 255, 0.05); transform: translateY(-2px); }
+.contact-channel__icon::after { display: none; }
+
+/* Pie de página: redes */
+.footer-social { display: flex; gap: 10px; }
+.footer-social a { width: 40px; height: 40px; display: grid; place-items: center; color: #c7d0da; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 50%; transition: border-color 180ms ease, color 180ms ease, transform 180ms ease; }
+.footer-social a:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); transform: translateY(-2px); }
+@media (max-width: 960px) { .footer-main { flex-wrap: wrap; } }
+
+/* Preguntas frecuentes */
+.faq { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 80px; align-items: start; }
+.faq-list { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.faq-item { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0; color: #e9ebee; font-size: 17px; font-weight: 450; letter-spacing: -0.01em; cursor: pointer; list-style: none; transition: color 180ms ease; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: #fff; }
+.faq-item summary i { position: relative; flex: none; width: 28px; height: 28px; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 50%; transition: transform 260ms ease, border-color 180ms ease; }
+.faq-item summary i::before, .faq-item summary i::after { content: ''; position: absolute; top: 50%; left: 50%; width: 10px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); }
+.faq-item summary i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform 260ms ease; }
+.faq-item[open] summary i { border-color: rgba(255, 255, 255, 0.6); }
+.faq-item[open] summary i::after { transform: translate(-50%, -50%) rotate(0deg); }
+.faq-item p { margin: 0; padding: 0 56px 28px 0; color: #a2a8b0; font-size: 15px; line-height: 1.8; animation: faq-in 320ms ease both; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 960px) { .faq { grid-template-columns: 1fr; gap: 40px; } .faq-item p { padding-right: 0; } }
+
+/* Botón flotante de WhatsApp */
+.wa-fab { position: fixed; z-index: 30; right: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; color: #111317; background: #e5e8ec; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45); transition: transform 180ms ease, background 180ms ease; }
+.wa-fab:hover { background: #fff; transform: translateY(-3px); }
+@media (max-width: 680px) { .wa-fab { right: 16px; bottom: 16px; padding: 14px; } .wa-fab span { display: none; } }
+
+/* Intro */
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 42%, #15181d, #0a0b0d 70%); clip-path: inset(0); }
+.intro--exit { animation: intro-out 800ms cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+@keyframes intro-out { to { clip-path: inset(0 0 100% 0); } }
+.intro__stage { display: grid; justify-items: center; padding: 0 24px; text-align: center; }
+.intro__mark { width: 104px; height: 104px; color: #e5e8ec; overflow: visible; }
+.intro__mark circle, .intro__mark path { stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.intro__mark circle { stroke-width: 1.1; animation: intro-draw 1300ms cubic-bezier(0.4, 0.1, 0.2, 1) 200ms forwards; }
+.intro__mark path { stroke-width: 1.75; animation: intro-draw 1000ms cubic-bezier(0.4, 0.1, 0.2, 1) 1000ms forwards; }
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+.intro__name { margin: 28px -0.42em 0 0; color: #f3f4f6; font-size: clamp(30px, 6vw, 44px); font-weight: 600; letter-spacing: 0.42em; animation: intro-rise 1000ms cubic-bezier(0.2, 0.65, 0.3, 1) 1300ms both; }
+.intro__descriptor { margin: 8px -0.5em 0 0; color: #8f98a3; font-size: 11px; letter-spacing: 0.5em; animation: intro-rise 900ms cubic-bezier(0.2, 0.65, 0.3, 1) 1700ms both; }
+.intro__tagline { margin: 32px 0 0; color: #a2a8b0; font-size: 14px; animation: intro-rise 900ms cubic-bezier(0.2, 0.65, 0.3, 1) 2100ms both; }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.intro__progress { position: absolute; inset: auto 0 0; height: 2px; background: linear-gradient(90deg, #7f8995, #f3f4f6); transform-origin: left; animation: intro-bar 3400ms linear forwards; }
+@keyframes intro-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.intro__skip { position: absolute; right: 28px; bottom: 28px; padding: 10px 16px; color: #cbd0d6; font-size: 12px; background: none; border: 1px solid rgba(255, 255, 255, 0.22); cursor: pointer; animation: intro-rise 700ms ease 600ms both; transition: border-color 180ms ease, color 180ms ease; }
+.intro__skip:hover { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } }
+
+/* Menú: sección activa */
+.main-nav a.is-active:not(.nav-cta) { color: #fff; }
+@media (min-width: 961px) {
+  .main-nav a:not(.nav-cta) { position: relative; }
+  .main-nav a.is-active:not(.nav-cta)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -9px; height: 1px; background: #d9dee5; animation: nav-line 320ms ease both; }
+}
+@keyframes nav-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Brillo que sigue al cursor en tarjetas y formulario */
+@media (hover: hover) {
+  .service-card, .plan-card, .contact-form { position: relative; }
+  .service-card::before, .plan-card::before, .contact-form::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(220, 230, 242, 0.085), transparent 62%); transition: opacity 320ms ease; }
+  .service-card:hover::before, .plan-card:hover::before, .contact-form:hover::before { opacity: 1; }
+}
+
+/* Franja de servicios en movimiento */
+.marquee { overflow: hidden; padding: 30px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.075); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee__track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.marquee ul { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.marquee li { display: flex; align-items: center; color: transparent; font-size: clamp(30px, 4.2vw, 56px); font-weight: 500; letter-spacing: -0.045em; white-space: nowrap; -webkit-text-stroke: 1px rgba(233, 235, 238, 0.44); }
+.marquee li::after { content: ''; width: 7px; height: 7px; margin: 0 38px; border-radius: 50%; background: #7f8995; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Firma ALTEXA: patrón diagonal muy sutil y grano de película */
+body::before { content: ''; position: fixed; inset: 0; z-index: 5; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Ctext x='160' y='96' text-anchor='middle' transform='rotate(-28 160 90)' font-family='Arial,sans-serif' font-weight='600' font-size='15' letter-spacing='9' fill='%23dfe6ee' fill-opacity='.045'%3EALTEXA%3C/text%3E%3C/svg%3E"); }
+body::after { content: ''; position: fixed; inset: 0; z-index: 6; pointer-events: none; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }

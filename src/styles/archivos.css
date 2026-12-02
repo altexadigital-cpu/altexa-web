@@ -1,0 +1,36 @@
+.archivos { position: relative; }
+.archivos__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-top: 48px; }
+.archivo {
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 30px 12px 22px; background: transparent; color: var(--ivory, #efe8da);
+  border: 1px solid rgba(239, 232, 218, 0.14); font: inherit;
+  transition: border-color 0.35s, transform 0.35s, background 0.35s;
+}
+.archivo:hover { border-color: var(--gold, #c9a96e); transform: translateY(-6px); background: rgba(201, 169, 110, 0.05); }
+.archivo.is-open { border-color: rgba(239, 232, 218, 0.4); }
+.archivo__doc {
+  position: relative; width: 54px; height: 68px; border: 1px solid rgba(201, 169, 110, 0.6);
+  clip-path: polygon(0 0, 66% 0, 100% 28%, 100% 100%, 0 100%);
+}
+.archivo__doc b { position: absolute; inset: auto 0 10px; text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; color: var(--gold, #c9a96e); text-transform: uppercase; }
+.archivo span { font-size: 13px; }
+.archivo small { color: rgba(239, 232, 218, 0.62); font-size: 12px; }
+
+.archivo-win {
+  position: fixed; z-index: 500; width: min(430px, calc(100vw - 24px));
+  background: rgba(20, 18, 14, 0.96); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(201, 169, 110, 0.4); box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+  animation: archivo-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes archivo-in { from { opacity: 0; transform: scale(0.9); filter: blur(8px); } }
+.archivo-win__bar {
+  display: flex; align-items: center; gap: 10px; padding: 13px 16px; cursor: grab; touch-action: none;
+  border-bottom: 1px solid rgba(239, 232, 218, 0.14); font-size: 12px; color: rgba(239, 232, 218, 0.62); user-select: none;
+}
+.archivo-win__x { width: 12px; height: 12px; border-radius: 50%; border: 0; padding: 0; background: var(--gold, #c9a96e); cursor: pointer; }
+.archivo-win__body { padding: 26px 26px 28px; }
+.archivo-win__body h3 { margin: 0 0 8px; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 34px; color: var(--ivory, #efe8da); }
+.archivo-win__body p { margin: 0 0 18px; color: rgba(239, 232, 218, 0.68); font-size: 15px; line-height: 1.6; }
+.archivo-win__body ul { list-style: none; margin: 0 0 24px; padding: 0; }
+.archivo-win__body li { padding: 10px 0; border-top: 1px solid rgba(239, 232, 218, 0.14); font-size: 15px; }
+.archivo-win__body li::before { content: '— '; color: var(--gold, #c9a96e); }

@@ -1,0 +1,9 @@
+:root{color-scheme:dark;font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+*,*::before,*::after{box-sizing:border-box}
+html{min-width:320px;scroll-behavior:smooth;scroll-padding-top:84px;background:#090B10;-webkit-text-size-adjust:100%}
+html.is-locked{overflow:hidden}
+body{margin:0;min-width:320px;background:#090B10;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a,button{-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+::selection{background:#247BFF;color:#fff}
